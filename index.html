@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>筋肉部位 ワークアウト ボディーマップ</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  .muscle-area { transition: all 0.2s ease; cursor: pointer; fill: rgba(139,92,246,0.15); stroke: rgba(139,92,246,0.3); stroke-width: 1; }
+  .muscle-area:hover { fill: rgba(139,92,246,0.5); stroke: rgba(139,92,246,0.8); }
+  .muscle-area.active { fill: rgba(139,92,246,0.7); stroke: #8b5cf6; stroke-width: 2; }
+  .exercise-card { transition: all 0.2s; }
+  .exercise-card:hover { transform: translateX(4px); }
+  .level-beginner { border-left: 3px solid #10b981; }
+  .level-intermediate { border-left: 3px solid #f59e0b; }
+  .level-advanced { border-left: 3px solid #ef4444; }
+  body-outline { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.2); }
+</style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-violet-950 to-slate-900 min-h-screen text-white">
+<div class="max-w-6xl mx-auto px-4 py-8">
+  <div class="text-center mb-8">
+    <h1 class="text-4xl font-bold mb-2">💪 ボディーマップ トレーニング</h1>
+    <p class="text-violet-300">鍛えたい部位をタップして種目を確認</p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Body Map Panel -->
+    <div class="bg-white/5 border border-white/10 rounded-2xl p-6">
+      <!-- Front/Back Toggle -->
+      <div class="flex justify-between items-center mb-4">
+        <div class="flex bg-white/10 rounded-lg p-1">
+          <button onclick="setView('front')" id="btn-front" class="view-btn px-4 py-2 rounded-md text-sm bg-white/20 font-medium">前面</button>
+          <button onclick="setView('back')" id="btn-back" class="view-btn px-4 py-2 rounded-md text-sm font-medium">背面</button>
+        </div>
+        <div class="flex gap-2">
+          <span class="text-xs text-white/40">クリックで選択</span>
+        </div>
+      </div>
+
+      <!-- SVG Body Map Front -->
+      <div id="body-front" class="flex justify-center">
+        <svg viewBox="0 0 200 450" width="100%" style="max-height:420px" role="img" aria-label="人体前面図">
+          <!-- Body outline -->
+          <ellipse cx="100" cy="35" rx="28" ry="32" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+          <rect x="70" y="65" width="60" height="110" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+          <rect x="35" y="68" width="36" height="85" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+          <rect x="129" y="68" width="36" height="85" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+          <rect x="72" y="175" width="26" height="130" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+          <rect x="102" y="175" width="26" height="130" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+          <rect x="68" y="305" width="24" height="110" rx="7" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+          <rect x="108" y="305" width="24" height="110" rx="7" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+
+          <!-- Muscle Areas -->
+          <!-- Chest -->
+          <ellipse class="muscle-area" id="m-chest" cx="100" cy="100" rx="28" ry="20" onclick="selectMuscle('chest')" role="button" aria-label="胸筋"/>
+          <text x="100" y="103" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="9" pointer-events="none">胸</text>
+
+          <!-- Shoulders -->
+          <ellipse class="muscle-area" id="m-shoulder" cx="56" cy="82" rx="16" ry="12" onclick="selectMuscle('shoulder')" role="button" aria-label="肩"/>
+          <ellipse class="muscle-area" id="m-shoulder2" cx="144" cy="82" rx="16" ry="12" onclick="selectMuscle('shoulder')" role="button" aria-label="肩"/>
+          <text x="56" y="85" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="8" pointer-events="none">肩</text>
+          <text x="144" y="85" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="8" pointer-events="none">肩</text>
+
+          <!-- Biceps -->
+          <rect class="muscle-area" id="m-bicep" x="38" y="90" width="28" height="45" rx="10" onclick="selectMuscle('bicep')" role="button" aria-label="上腕二頭筋"/>
+          <rect class="muscle-area" id="m-bicep2" x="134" y="90" width="28" height="45" rx="10" onclick="selectMuscle('bicep')" role="button" aria-label="上腕二頭筋"/>
+          <text x="52" y="116" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="8" pointer-events="none">二頭</text>
+          <text x="148" y="116" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="8" pointer-events="none">二頭</text>
+
+          <!-- Abs -->
+          <rect class="muscle-area" id="m-abs" x="82" y="125" width="36" height="45" rx="6" onclick="selectMuscle('abs')" role="button" aria-label="腹筋"/>
+          <text x="100" y="150" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="9" pointer-events="none">腹筋</text>
+
+          <!-- Quads -->
+          <rect class="muscle-area" id="m-quad" x="74" y="180" width="22" height="55" rx="8" onclick="selectMuscle('quad')" role="button" aria-label="大腿四頭筋"/>
+          <rect class="muscle-area" id="m-quad2" x="104" y="180" width="22" height="55" rx="8" onclick="selectMuscle('quad')" role="button" aria-label="大腿四頭筋"/>
+          <text x="85" y="210" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="8" pointer-events="none">大腿</text>
+          <text x="115" y="210" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="8" pointer-events="none">大腿</text>
+
+          <!-- Calves -->
+          <rect class="muscle-area" id="m-calf" x="70" y="315" width="22" height="60" rx="8" onclick="selectMuscle('calf')" role="button" aria-label="ふくらはぎ"/>
+          <rect class="muscle-area" id="m-calf2" x="108" y="315" width="22" height="60" rx="8" onclick="selectMuscle('calf')" role="button" aria-label="ふくらはぎ"/>
+          <text x="81" y="348" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="7" pointer-events="none">ふく</text>
+          <text x="119" y="348" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="7" pointer-events="none">ふく</text>
+        </svg>
+      </div>
+
+      <!-- SVG Body Map Back -->
+      <div id="body-back" class="hidden flex justify-center">
+        <svg viewBox="0 0 200 450" width="100%" style="max-height:420px" role="img" aria-label="人体背面図">
+          <ellipse cx="100" cy="35" rx="28" ry="32" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+          <rect x="70" y="65" width="60" height="110" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+          <rect x="35" y="68" width="36" height="85" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+          <rect x="129" y="68" width="36" height="85" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+          <rect x="72" y="175" width="26" height="130" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+          <rect x="102" y="175" width="26" height="130" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+          <rect x="68" y="305" width="24" height="110" rx="7" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+          <rect x="108" y="305" width="24" height="110" rx="7" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+
+          <!-- Back muscles -->
+          <!-- Traps -->
+          <ellipse class="muscle-area" id="m-trap" cx="100" cy="80" rx="26" ry="14" onclick="selectMuscle('trap')" role="button" aria-label="僧帽筋"/>
+          <text x="100" y="83" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="9" pointer-events="none">僧帽筋</text>
+
+          <!-- Lats -->
+          <rect class="muscle-area" id="m-lat" x="72" y="95" width="56" height="50" rx="8" onclick="selectMuscle('lat')" role="button" aria-label="広背筋"/>
+          <text x="100" y="124" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="9" pointer-events="none">広背筋</text>
+
+          <!-- Triceps -->
+          <rect class="muscle-area" id="m-tricep" x="38" y="90" width="28" height="45" rx="10" onclick="selectMuscle('tricep')" role="button" aria-label="上腕三頭筋"/>
+          <rect class="muscle-area" id="m-tricep2" x="134" y="90" width="28" height="45" rx="10" onclick="selectMuscle('tricep')" role="button" aria-label="上腕三頭筋"/>
+          <text x="52" y="116" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="8" pointer-events="none">三頭</text>
+          <text x="148" y="116" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="8" pointer-events="none">三頭</text>
+
+          <!-- Glutes -->
+          <ellipse class="muscle-area" id="m-glute" cx="100" cy="178" rx="28" ry="16" onclick="selectMuscle('glute')" role="button" aria-label="臀筋"/>
+          <text x="100" y="181" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="9" pointer-events="none">臀筋</text>
+
+          <!-- Hamstrings -->
+          <rect class="muscle-area" id="m-ham" x="74" y="195" width="22" height="55" rx="8" onclick="selectMuscle('hamstring')" role="button" aria-label="ハムストリング"/>
+          <rect class="muscle-area" id="m-ham2" x="104" y="195" width="22" height="55" rx="8" onclick="selectMuscle('hamstring')" role="button" aria-label="ハムストリング"/>
+          <text x="85" y="225" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="8" pointer-events="none">ハム</text>
+          <text x="115" y="225" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="8" pointer-events="none">ハム</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Exercise Panel -->
+    <div class="bg-white/5 border border-white/10 rounded-2xl p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-semibold" id="exercise-title">部位を選択してください</h2>
+        <!-- Level filter -->
+        <div class="flex gap-1" id="level-filter">
+          <button onclick="setLevel('all')" id="lv-all" class="lv-btn text-xs px-2 py-1 rounded-lg bg-white/20">全て</button>
+          <button onclick="setLevel('beginner')" id="lv-beg" class="lv-btn text-xs px-2 py-1 rounded-lg bg-white/5 text-emerald-300">初心者</button>
+          <button onclick="setLevel('intermediate')" id="lv-int" class="lv-btn text-xs px-2 py-1 rounded-lg bg-white/5 text-yellow-300">中級</button>
+          <button onclick="setLevel('advanced')" id="lv-adv" class="lv-btn text-xs px-2 py-1 rounded-lg bg-white/5 text-red-300">上級</button>
+        </div>
+      </div>
+      <p id="exercise-hint" class="text-violet-300 text-sm mb-4">左の人体図をクリックして、部位ごとのトレーニング種目を表示します。</p>
+      <div id="exercise-list" class="space-y-3 max-h-96 overflow-y-auto"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const EXERCISES = {
+  chest: { name:'胸筋（大胸筋）', exercises:[
+    { name:'ベンチプレス', sets:'3×8-12回', desc:'バーベルを使った最基本の胸トレ。肩幅より少し広く握る。', level:'beginner', eq:'バーベル' },
+    { name:'ダンベルフライ', sets:'3×12-15回', desc:'ストレッチを意識して大胸筋を伸縮させる。', level:'beginner', eq:'ダンベル' },
+    { name:'プッシュアップ', sets:'3×最大回数', desc:'自重トレの基本。体を一直線に保つ。', level:'beginner', eq:'自重' },
+    { name:'ケーブルクロスオーバー', sets:'4×12回', desc:'大胸筋の内側を集中的に鍛える。', level:'intermediate', eq:'ケーブル' },
+    { name:'ディップス', sets:'3×8-10回', desc:'前傾することで大胸筋下部を強調。', level:'intermediate', eq:'自重/ディップスバー' },
+    { name:'デクラインベンチプレス', sets:'4×8回', desc:'大胸筋下部を狙った角度で行うベンチプレス。', level:'advanced', eq:'バーベル' },
+  ]},
+  shoulder: { name:'肩（三角筋）', exercises:[
+    { name:'ショルダープレス', sets:'3×8-12回', desc:'肩の前面・中部を鍛える基本種目。', level:'beginner', eq:'ダンベル/バーベル' },
+    { name:'サイドレイズ', sets:'3×12-15回', desc:'三角筋中部を鍛えて肩幅を広げる。', level:'beginner', eq:'ダンベル' },
+    { name:'フロントレイズ', sets:'3×12回', desc:'三角筋前部をターゲットに正面へ上げる。', level:'beginner', eq:'ダンベル' },
+    { name:'リアデルトフライ', sets:'3×15回', desc:'三角筋後部。上体を傾けて横に広げる。', level:'intermediate', eq:'ダンベル' },
+    { name:'アーノルドプレス', sets:'3×10回', desc:'回旋を加えて三角筋全体を刺激する。', level:'intermediate', eq:'ダンベル' },
+    { name:'オーバーヘッドプレス（立位）', sets:'5×5回', desc:'体幹も同時に鍛える高負荷種目。', level:'advanced', eq:'バーベル' },
+  ]},
+  bicep: { name:'上腕二頭筋', exercises:[
+    { name:'ダンベルカール', sets:'3×10-12回', desc:'基本のアームカール。肘を固定して行う。', level:'beginner', eq:'ダンベル' },
+    { name:'バーベルカール', sets:'3×8-10回', desc:'高重量を扱えるカールの基本種目。', level:'beginner', eq:'バーベル' },
+    { name:'ハンマーカール', sets:'3×12回', desc:'上腕筋・腕橈骨筋も同時に鍛える。', level:'beginner', eq:'ダンベル' },
+    { name:'コンセントレーションカール', sets:'3×12回', desc:'大腿に肘をつけてピンポイントに刺激。', level:'intermediate', eq:'ダンベル' },
+    { name:'インクラインカール', sets:'3×10回', desc:'肘を後ろに引いたストレッチポジション。', level:'intermediate', eq:'ダンベル' },
+    { name:'21sカール', sets:'3セット', desc:'下半分7回+上半分7回+フル7回の高強度技法。', level:'advanced', eq:'バーベル' },
+  ]},
+  abs: { name:'腹筋（体幹）', exercises:[
+    { name:'クランチ', sets:'3×20回', desc:'基本の腹筋。腰を床につけたまま上体を上げる。', level:'beginner', eq:'自重' },
+    { name:'プランク', sets:'3×30-60秒', desc:'体幹全体を安定させる等尺性収縮種目。', level:'beginner', eq:'自重' },
+    { name:'レッグレイズ', sets:'3×15回', desc:'腹直筋下部と腸腰筋を鍛える。', level:'beginner', eq:'自重' },
+    { name:'バイシクルクランチ', sets:'3×20回', desc:'回旋を加えて腹斜筋も同時に鍛える。', level:'intermediate', eq:'自重' },
+    { name:'ケーブルウッドチョップ', sets:'3×12回', desc:'斜めの動きで腹斜筋を強力に刺激。', level:'intermediate', eq:'ケーブル' },
+    { name:'ドラゴンフラッグ', sets:'3×5-8回', desc:'体幹の超高難度種目。全腹部を極限まで追い込む。', level:'advanced', eq:'ベンチ' },
+  ]},
+  quad: { name:'大腿四頭筋', exercises:[
+    { name:'スクワット', sets:'3×10-12回', desc:'下半身の王道種目。膝がつま先より前に出ないよう注意。', level:'beginner', eq:'自重/バーベル' },
+    { name:'ランジ', sets:'3×12回（片脚）', desc:'バランスと大腿四頭筋を同時に鍛える。', level:'beginner', eq:'自重/ダンベル' },
+    { name:'レッグプレス', sets:'4×10回', desc:'高重量を安全に扱えるマシン種目。', level:'beginner', eq:'マシン' },
+    { name:'レッグエクステンション', sets:'3×15回', desc:'大腿四頭筋をアイソレートして鍛える。', level:'intermediate', eq:'マシン' },
+    { name:'ハックスクワット', sets:'4×8回', desc:'大腿前面を強調した後傾スクワット。', level:'intermediate', eq:'バーベル/マシン' },
+    { name:'フロントスクワット', sets:'4×5回', desc:'バーを鎖骨前面に乗せた高難度スクワット。', level:'advanced', eq:'バーベル' },
+  ]},
+  calf: { name:'下腿三頭筋（ふくらはぎ）', exercises:[
+    { name:'カーフレイズ（立位）', sets:'3×20回', desc:'基本のふくらはぎトレ。かかとをしっかり上げる。', level:'beginner', eq:'自重/マシン' },
+    { name:'シーテッドカーフレイズ', sets:'3×15回', desc:'ヒラメ筋を集中的に鍛える着席版。', level:'beginner', eq:'マシン' },
+    { name:'ジャンプロープ', sets:'3×1分', desc:'有酸素+ふくらはぎ強化の全身運動。', level:'beginner', eq:'縄跳び' },
+    { name:'片脚カーフレイズ', sets:'3×12回（片脚）', desc:'負荷を倍増させた上級者向け自重種目。', level:'intermediate', eq:'自重' },
+    { name:'ドンキーカーフレイズ', sets:'4×15回', desc:'前傾姿勢でストレッチを最大化する。', level:'advanced', eq:'マシン' },
+  ]},
+  trap: { name:'僧帽筋', exercises:[
+    { name:'シュラッグ', sets:'3×12回', desc:'肩を上下させて僧帽筋上部を鍛える。', level:'beginner', eq:'ダンベル/バーベル' },
+    { name:'フェイスプル', sets:'3×15回', desc:'ロープを顔の高さへ引いて後部デルタも鍛える。', level:'beginner', eq:'ケーブル' },
+    { name:'アップライトロウ', sets:'3×10回', desc:'顎下まで引き上げて僧帽筋・三角筋を刺激。', level:'intermediate', eq:'バーベル' },
+    { name:'デッドリフト（僧帽筋強調）', sets:'4×5回', desc:'僧帽筋を意識して行う高負荷複合種目。', level:'advanced', eq:'バーベル' },
+  ]},
+  lat: { name:'広背筋（背中）', exercises:[
+    { name:'チンアップ（懸垂）', sets:'3×最大回数', desc:'逆手懸垂で広背筋と上腕二頭筋を鍛える。', level:'beginner', eq:'懸垂バー' },
+    { name:'ラットプルダウン', sets:'4×10回', desc:'マシンで広背筋を効率よく鍛えられる。', level:'beginner', eq:'マシン' },
+    { name:'シーテッドロウ', sets:'3×12回', desc:'背中の厚みを作る水平引きの基本種目。', level:'beginner', eq:'マシン' },
+    { name:'ダンベルローイング', sets:'3×10回（片側）', desc:'片手ずつ行うことで可動域が広がる。', level:'intermediate', eq:'ダンベル' },
+    { name:'バーベルロウ', sets:'4×8回', desc:'前傾姿勢で行う高重量背中種目。', level:'intermediate', eq:'バーベル' },
+    { name:'デッドリフト', sets:'3×5回', desc:'全身を使う最重量複合種目。', level:'advanced', eq:'バーベル' },
+  ]},
+  tricep: { name:'上腕三頭筋', exercises:[
+    { name:'トライセップスプレスダウン', sets:'3×12回', desc:'ケーブルで三頭筋を追い込むアイソレート種目。', level:'beginner', eq:'ケーブル' },
+    { name:'ナローグリップベンチプレス', sets:'3×10回', desc:'手幅を狭くして三頭筋を強調したプレス。', level:'beginner', eq:'バーベル' },
+    { name:'ダンベルキックバック', sets:'3×12回', desc:'前傾して肘を固定し後ろへ伸ばす。', level:'beginner', eq:'ダンベル' },
+    { name:'スカルクラッシャー', sets:'3×10回', desc:'頭上からバーを額に向けて下ろす。', level:'intermediate', eq:'バーベル' },
+    { name:'ディップス（三頭筋強調）', sets:'3×8回', desc:'体を垂直に保って三頭筋メインで行う。', level:'intermediate', eq:'ディップスバー' },
+    { name:'オーバーヘッドトライセップスエクステンション', sets:'3×10回', desc:'頭上で三頭筋ロングヘッドを伸ばす。', level:'advanced', eq:'ダンベル' },
+  ]},
+  glute: { name:'臀筋（お尻）', exercises:[
+    { name:'ヒップスラスト', sets:'3×12回', desc:'臀筋のベスト種目。バーベルを腰に乗せて行う。', level:'beginner', eq:'バーベル/自重' },
+    { name:'グルートブリッジ', sets:'3×15回', desc:'臀筋を意識したブリッジ運動。', level:'beginner', eq:'自重' },
+    { name:'スクワット（ワイドスタンス）', sets:'3×12回', desc:'足幅を広げて臀筋・内腿を強調。', level:'beginner', eq:'自重/バーベル' },
+    { name:'ケーブルキックバック', sets:'3×15回', desc:'後方へ蹴り上げて臀筋を孤立して鍛える。', level:'intermediate', eq:'ケーブル' },
+    { name:'ブルガリアンスプリットスクワット', sets:'3×10回（片脚）', desc:'後ろ足を台に乗せた高難度片脚スクワット。', level:'advanced', eq:'ダンベル/自重' },
+  ]},
+  hamstring: { name:'ハムストリング', exercises:[
+    { name:'レッグカール', sets:'3×12回', desc:'ハムストリング専用マシン種目。', level:'beginner', eq:'マシン' },
+    { name:'ルーマニアンデッドリフト', sets:'3×10回', desc:'膝を軽く曲げてハムストリングをストレッチ。', level:'beginner', eq:'バーベル/ダンベル' },
+    { name:'グルートハムレイズ', sets:'3×8回', desc:'ハムストリングを最大限使う自重種目。', level:'intermediate', eq:'GHD/補助必要' },
+    { name:'ノルディックカール', sets:'3×5-8回', desc:'膝を曲げながら体を倒す超高強度種目。', level:'advanced', eq:'補助必要' },
+  ]},
+};
+
+let currentMuscle = null;
+let currentLevel = 'all';
+let currentView = 'front';
+
+function setView(view) {
+  currentView = view;
+  document.getElementById('body-front').classList.toggle('hidden', view !== 'front');
+  document.getElementById('body-back').classList.toggle('hidden', view !== 'back');
+  document.getElementById('btn-front').classList.toggle('bg-white/20', view === 'front');
+  document.getElementById('btn-front').classList.toggle('bg-white/5', view !== 'front');
+  document.getElementById('btn-back').classList.toggle('bg-white/20', view === 'back');
+  document.getElementById('btn-back').classList.toggle('bg-white/5', view !== 'back');
+  currentMuscle = null;
+  document.querySelectorAll('.muscle-area').forEach(e=>e.classList.remove('active'));
+  document.getElementById('exercise-list').innerHTML = '';
+  document.getElementById('exercise-hint').classList.remove('hidden');
+  document.getElementById('exercise-title').textContent = '部位を選択してください';
+}
+
+function selectMuscle(key) {
+  currentMuscle = key;
+  document.querySelectorAll('.muscle-area').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll(`[id^="m-${key}"]`).forEach(e=>e.classList.add('active'));
+  document.getElementById('exercise-hint').classList.add('hidden');
+  renderExercises();
+}
+
+function setLevel(level) {
+  currentLevel = level;
+  document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('bg-white/20'));
+  document.getElementById(`lv-${level==='all'?'all':level==='beginner'?'beg':level==='intermediate'?'int':'adv'}`).classList.add('bg-white/20');
+  if(currentMuscle) renderExercises();
+}
+
+function renderExercises() {
+  const data = EXERCISES[currentMuscle];
+  if(!data) return;
+  document.getElementById('exercise-title').textContent = `💪 ${data.name}`;
+  const filtered = currentLevel === 'all' ? data.exercises : data.exercises.filter(e=>e.level===currentLevel);
+  const levelColors = { beginner:'text-emerald-400', intermediate:'text-yellow-400', advanced:'text-red-400' };
+  const levelLabels = { beginner:'初心者', intermediate:'中級', advanced:'上級' };
+  document.getElementById('exercise-list').innerHTML = filtered.map(ex=>`
+    <div class="exercise-card level-${ex.level} bg-white/5 rounded-xl p-4">
+      <div class="flex items-start justify-between mb-1">
+        <div class="font-semibold">${ex.name}</div>
+        <span class="text-xs ${levelColors[ex.level]} border border-current rounded-md px-2 py-0.5">${levelLabels[ex.level]}</span>
+      </div>
+      <div class="text-xs text-white/40 mb-2">📊 ${ex.sets} &nbsp;|&nbsp; 🏋️ ${ex.eq}</div>
+      <div class="text-sm text-white/70">${ex.desc}</div>
+    </div>
+  `).join('') || '<div class="text-center py-4 text-white/40">該当する種目がありません</div>';
+}
+</script>
+</body>
+</html>
